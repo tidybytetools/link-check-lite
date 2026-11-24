@@ -13,6 +13,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/tidybytetools/link-check-lite/blob/main/LICENSE)
 [![Version](https://img.shields.io/github/v/release/tidybytetools/link-check-lite?label=version)](https://github.com/tidybytetools/link-check-lite/releases)
 [![Apify](https://apify.com/actor-badge?actor=tidybytetools/broken-link-checker)](https://apify.com/tidybytetools/broken-link-checker)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tidybytetools/link-check-lite)
 
 **Free. No API key. Runs on your own computer. It only visits the links you give it.**
 
