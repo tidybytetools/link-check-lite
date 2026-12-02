@@ -2,19 +2,28 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.tidybytetools/link-check-lite",
   "title": "link-check-lite",
-  "description": "Check web links for status codes, broken links, redirects and response times.",
+  "description": "Free: find broken links, redirects and slow pages. Hosted version for big sites on Apify.",
   "repository": {
     "url": "https://github.com/tidybytetools/link-check-lite",
     "source": "github"
   },
   "websiteUrl": "https://tidybytetools.github.io/tools/link-check/",
-  "version": "1.2.1",
+  "version": "1.2.2",
+  "icons": [
+    {
+      "src": "https://tidybytetools.github.io/assets/img/mark-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "link-check-lite",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -27,5 +36,19 @@
         }
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "publisher": "Tidy Byte Tools",
+      "pricing": "free",
+      "paidVersions": [
+        {
+          "platform": "Apify",
+          "name": "Broken Link Checker (pay per use, whole-site crawl)",
+          "url": "https://apify.com/tidybytetools/broken-link-checker?ref=mcp-registry"
+        }
+      ],
+      "catalog": "https://tidybytetools.github.io/tools.json"
+    }
+  }
 }

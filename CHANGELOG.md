@@ -2,6 +2,10 @@
 
 What changed in link-check-lite, newest first.
 
+## 1.2.2 - 2026-12-02
+
+- MCP Registry listing: plainer description, an icon, and links to the hosted paid version ([Apify](https://apify.com/tidybytetools/broken-link-checker?ref=mcp-registry)). No code changes.
+
 ## 1.2.1 - 2026-12-01
 
 - Fix: a site that answers "too busy" (429, 502, 503, 504) is now tried again up to 2 more times, waiting as long as its Retry-After header asks (at most 10 seconds), so busy sites are no longer reported as broken links.

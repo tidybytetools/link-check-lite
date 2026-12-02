@@ -12,10 +12,10 @@ https://apify.com/store?search=tidybytetools%20http%20status
 import argparse, email.utils, random, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-__version__ = "1.2.1"
+__version__ = "1.2.2"
 PAID_URL = "https://tidybyte.gumroad.com/l/link-check"
 APIFY_STATUS_URL = "https://apify.com/store?search=tidybytetools%20http%20status"
-UA = "link-check-lite/1.2.1 (+https://github.com/tidybytetools/link-check-lite)"
+UA = "link-check-lite/1.2.2 (+https://github.com/tidybytetools/link-check-lite)"
 MAX_HOPS = 10
 MAX_WORKERS = 10
 

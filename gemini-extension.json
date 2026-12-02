@@ -1,6 +1,6 @@
 {
   "name": "link-check-lite",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Check web links for status codes, broken links, redirects and response times.",
   "mcpServers": {
     "link-check-lite": {
