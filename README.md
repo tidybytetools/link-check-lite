@@ -49,7 +49,7 @@ Also searched as: ES: comprobar enlaces rotos, enlaces 404 / PT: verificar links
 
 ## Links
 
-- **[Website](https://tidybytetools.github.io/tools/link-check/)** — product page with prices and options
+- **[Website](https://tidybytetools.com/tools/link-check/)** — product page with prices and options
 - **[Apify (no-install cloud version)](https://apify.com/tidybytetools/broken-link-checker?ref=readme)** — pay only for what you use
 - **[Hosted HTTP Status Checker on Apify](https://apify.com/tidybytetools/http-status-checker?ref=readme)** — thousands of URLs, on a schedule, no install
 - **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/link-check)** — sitemaps, speed checks, sketchy-domain warnings, CSV reports
