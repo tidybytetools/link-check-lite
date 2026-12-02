@@ -7,11 +7,11 @@
     "url": "https://github.com/tidybytetools/link-check-lite",
     "source": "github"
   },
-  "websiteUrl": "https://tidybytetools.github.io/tools/link-check/",
-  "version": "1.2.2",
+  "websiteUrl": "https://tidybytetools.com/tools/link-check/",
+  "version": "1.2.3",
   "icons": [
     {
-      "src": "https://tidybytetools.github.io/assets/img/mark-512.png",
+      "src": "https://tidybytetools.com/assets/img/mark-512.png",
       "mimeType": "image/png",
       "sizes": [
         "512x512"
@@ -23,7 +23,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "link-check-lite",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -48,7 +48,7 @@
           "url": "https://apify.com/tidybytetools/broken-link-checker?ref=mcp-registry"
         }
       ],
-      "catalog": "https://tidybytetools.github.io/tools.json"
+      "catalog": "https://tidybytetools.com/tools.json"
     }
   }
 }

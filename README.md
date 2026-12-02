@@ -55,6 +55,7 @@ Also searched as: ES: comprobar enlaces rotos, enlaces 404 / PT: verificar links
 - **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/link-check)** — sitemaps, speed checks, sketchy-domain warnings, CSV reports
 
 <!-- mcp-name: io.github.tidybytetools/link-check-lite -->
+<!-- mcp-name: com.tidybytetools/link-check-lite -->
 
 ## Install
 
