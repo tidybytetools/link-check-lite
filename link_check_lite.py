@@ -9,13 +9,13 @@ Need thousands of URLs on a schedule, or no install? Use our hosted HTTP
 Status Checker on Apify:
 https://apify.com/store?search=tidybytetools%20http%20status
 """
-import argparse, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, email.utils, random, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 PAID_URL = "https://tidybyte.gumroad.com/l/link-check"
 APIFY_STATUS_URL = "https://apify.com/store?search=tidybytetools%20http%20status"
-UA = "link-check-lite/1.2 (+https://github.com/tidybytetools/link-check-lite)"
+UA = "link-check-lite/1.2.1 (+https://github.com/tidybytetools/link-check-lite)"
 MAX_HOPS = 10
 MAX_WORKERS = 10
 
@@ -28,17 +28,48 @@ class _Stop(urllib.request.HTTPRedirectHandler):
 _opener = urllib.request.build_opener(_Stop)
 
 
+RETRY_CODES = (429, 502, 503, 504)  # "busy, try again" answers, not broken links
+RETRIES = 2
+RETRY_CAP = 10.0  # never wait longer than this per retry
+
+
+def _retry_after(headers):
+    """Seconds from a Retry-After header (number or HTTP date), or None."""
+    v = headers.get("Retry-After") if headers is not None else None
+    if not v:
+        return None
+    try:
+        return max(0.0, float(v))
+    except ValueError:
+        pass
+    try:
+        return max(0.0, email.utils.parsedate_to_datetime(v).timestamp() - time.time())
+    except Exception:
+        return None
+
+
 def _hit(url, method, timeout):
+    """One request, retried on 429/5xx-busy answers with exponential backoff + jitter (honours Retry-After)."""
+    for attempt in range(RETRIES + 1):
+        code, loc, err, wait = _hit_once(url, method, timeout)
+        if code not in RETRY_CODES or attempt == RETRIES:
+            return code, loc, err
+        delay = wait if wait is not None else random.uniform(0, 0.5 * 2 ** attempt)
+        time.sleep(min(RETRY_CAP, delay))
+    return code, loc, err
+
+
+def _hit_once(url, method, timeout):
     req = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
     try:
         with _opener.open(req, timeout=timeout) as r:
-            return r.status, r.headers.get("Location"), None
+            return r.status, r.headers.get("Location"), None, None
     except urllib.error.HTTPError as e:
-        return e.code, e.headers.get("Location"), None
+        return e.code, e.headers.get("Location"), None, _retry_after(e.headers)
     except urllib.error.URLError as e:
-        return None, None, str(e.reason)
+        return None, None, str(e.reason), None
     except Exception as e:  # timeouts and odd errors
-        return None, None, str(e) or e.__class__.__name__
+        return None, None, str(e) or e.__class__.__name__, None
 
 
 def check_link(url, timeout=10.0):

@@ -8,13 +8,13 @@
     "source": "github"
   },
   "websiteUrl": "https://tidybytetools.github.io/tools/link-check/",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "link-check-lite",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

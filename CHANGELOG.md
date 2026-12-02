@@ -2,6 +2,10 @@
 
 What changed in link-check-lite, newest first.
 
+## 1.2.1 - 2026-12-01
+
+- Fix: a site that answers "too busy" (429, 502, 503, 504) is now tried again up to 2 more times, waiting as long as its Retry-After header asks (at most 10 seconds), so busy sites are no longer reported as broken links.
+
 ## 1.2.0 - 2026-11-17
 
 - New: `link-check-lite status` checks a list of URLs (a file, or stdin) and prints the status code, redirect target and response time for each one. Checks stay polite: at most 10 at a time, with a timeout.
