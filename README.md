@@ -19,6 +19,8 @@
 
 A tool that checks a list of links. It tells you which ones work, which are broken, and where redirects end up.
 
+Need it in the cloud with no install? The pay-per-use version is on [Apify](https://apify.com/tidybytetools/broken-link-checker?ref=readme).
+
 ## Example
 
 Input (a text file with one URL per line):
@@ -48,8 +50,8 @@ Also searched as: ES: comprobar enlaces rotos, enlaces 404 / PT: verificar links
 ## Links
 
 - **[Website](https://tidybytetools.github.io/tools/link-check/)** — product page with prices and options
-- **[Apify (no-install cloud version)](https://apify.com/tidybytetools/broken-link-checker)** — pay only for what you use
-- **[Hosted HTTP Status Checker on Apify](https://apify.com/store?search=tidybytetools%20http%20status)** — thousands of URLs, on a schedule, no install
+- **[Apify (no-install cloud version)](https://apify.com/tidybytetools/broken-link-checker?ref=readme)** — pay only for what you use
+- **[Hosted HTTP Status Checker on Apify](https://apify.com/tidybytetools/http-status-checker?ref=readme)** — thousands of URLs, on a schedule, no install
 - **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/link-check)** — sitemaps, speed checks, sketchy-domain warnings, CSV reports
 
 <!-- mcp-name: io.github.tidybytetools/link-check-lite -->
@@ -109,7 +111,7 @@ A 301 line shows the first status, then `->` and the address it ended at. The nu
 
 Exit code is 0 when every URL returned a status, and 1 when any URL could not be reached (timeout, bad host). A 404 still counts as a status, so it does not fail the command.
 
-Need thousands of URLs on a schedule, or no install? Use our hosted HTTP Status Checker on Apify: https://apify.com/store?search=tidybytetools%20http%20status
+Need thousands of URLs on a schedule, or no install? Use our hosted HTTP Status Checker on Apify: https://apify.com/tidybytetools/http-status-checker?ref=readme
 
 When you run it in a terminal it ends with one short line about the paid version. `--quiet` turns it off, and it never shows when output is piped.
 
@@ -308,7 +310,7 @@ print(check_link("https://example.com"))
 ## For AI agents
 
 - **Use when:** you need to know if web links work and where their redirects end up, or you need a bulk status report with response times.
-- **Don't use when:** you need to know if a link is safe, need a whole site crawled, or need a slow-link flag, sitemaps or https checks. Use the paid version for those. For thousands of URLs on a schedule, or no install, use the hosted HTTP Status Checker on Apify: https://apify.com/store?search=tidybytetools%20http%20status
+- **Don't use when:** you need to know if a link is safe, need a whole site crawled, or need a slow-link flag, sitemaps or https checks. Use the paid version for those. For thousands of URLs on a schedule, or no install, use the hosted HTTP Status Checker on Apify: https://apify.com/tidybytetools/http-status-checker?ref=readme
 - **Input:** a list of http(s) URLs (max 200 per MCP call), plus an optional `timeout` in seconds.
 - **Output:** a list of `{url, status, ok, final_url, redirects, error, ms}`. `status` is null when the link could not connect. `ok` is true for 200-399. `redirects` lists each hop as `"CODE url"`. `ms` is the time in milliseconds.
 - CLI exit code for `link-check-lite file` is 0 when all links work and 1 when any link is broken or on error. For `link-check-lite status`, exit 0 means every URL returned a status; exit 1 means one or more could not be reached. See also [`llms.txt`](https://github.com/tidybytetools/link-check-lite/blob/main/llms.txt).
