@@ -4,6 +4,8 @@ Run:  uvx --from git+https://github.com/tidybytetools/link-check-lite link-check
 """
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
+from typing import Annotated
+from pydantic import Field
 import link_check_lite as lite
 
 mcp = FastMCP("link-check-lite")
@@ -19,7 +21,10 @@ mcp = FastMCP("link-check-lite")
         openWorldHint=True,
     ),
 )
-def check_links(urls: list[str], timeout: float = 10.0) -> list[dict]:
+def check_links(
+    urls: Annotated[list[str], Field(description="Up to 200 http(s) links to check.")],
+    timeout: Annotated[float, Field(description="Seconds to wait for each link. Default 10.")] = 10.0,
+) -> list[dict]:
     """Check web links and follow their redirects.
 
     Use this when you have a list of URLs and need to know which ones work, which
@@ -51,7 +56,10 @@ def check_links(urls: list[str], timeout: float = 10.0) -> list[dict]:
         openWorldHint=True,
     ),
 )
-def check_status(urls: list[str], timeout: float = 10.0) -> list[dict]:
+def check_status(
+    urls: Annotated[list[str], Field(description="Up to 200 http(s) links to check.")],
+    timeout: Annotated[float, Field(description="Seconds to wait for each link. Default 10.")] = 10.0,
+) -> list[dict]:
     """Check the HTTP status code, redirect target and response time of each URL.
 
     Use this when you need a compact status report: the status code, where a
