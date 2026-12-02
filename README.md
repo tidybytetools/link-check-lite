@@ -14,6 +14,9 @@
 [![Version](https://img.shields.io/github/v/release/tidybytetools/link-check-lite?label=version)](https://github.com/tidybytetools/link-check-lite/releases)
 [![Apify](https://apify.com/actor-badge?actor=tidybytetools/broken-link-checker)](https://apify.com/tidybytetools/broken-link-checker?ref=readme)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tidybytetools/link-check-lite)
+[![PyPI](https://img.shields.io/pypi/v/link-check-lite)](https://pypi.org/project/link-check-lite/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tidybytetools/link-check-lite/badge)](https://scorecard.dev/viewer/?uri=github.com/tidybytetools/link-check-lite)
+[![Glama](https://glama.ai/mcp/servers/tidybytetools/link-check-lite/badges/score.svg)](https://glama.ai/mcp/servers/tidybytetools/link-check-lite)
 
 **Free. No API key. Runs on your own computer. It only visits the links you give it.**
 
