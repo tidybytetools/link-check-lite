@@ -47,7 +47,7 @@ FAIL 404 https://example.com/this-page-does-not-exist
 
 A 404 or 410 is broken. A 301 still works; you may want to update the old address.
 
-Need sitemaps, speed checks, sketchy-domain warnings or CSV reports? The paid version does that: **[link-check on Gumroad](https://tidybyte.gumroad.com/l/link-check)**
+Need sitemaps, speed checks, sketchy-domain warnings or CSV reports? The paid version does that: **[link-check on Gumroad](https://tidybyte.gumroad.com/l/link-check?utm_source=github&utm_medium=readme&utm_campaign=link-check-lite)**
 
 MIT license. Python 3.10 or newer, on Windows, Mac and Linux. The checker itself uses only Python's built-in tools.
 
@@ -55,10 +55,10 @@ Also searched as: ES: comprobar enlaces rotos, enlaces 404 / PT: verificar links
 
 ## Links
 
-- **[Website](https://tidybytetools.com/tools/link-check/)** — product page with prices and options
+- **[Website](https://tidybytetools.com/tools/link-check/?utm_source=github&utm_medium=readme&utm_campaign=link-check-lite)** — product page with prices and options
 - **[Apify (no-install cloud version)](https://apify.com/tidybytetools/broken-link-checker?ref=readme)** — pay only for what you use
 - **[Hosted HTTP Status Checker on Apify](https://apify.com/tidybytetools/http-status-checker?ref=readme)** — thousands of URLs, on a schedule, no install
-- **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/link-check)** — sitemaps, speed checks, sketchy-domain warnings, CSV reports
+- **[Pro version on Gumroad](https://tidybyte.gumroad.com/l/link-check?utm_source=github&utm_medium=readme&utm_campaign=link-check-lite)** — sitemaps, speed checks, sketchy-domain warnings, CSV reports
 
 <!-- mcp-name: io.github.tidybytetools/link-check-lite -->
 <!-- mcp-name: com.tidybytetools/link-check-lite -->
@@ -132,7 +132,7 @@ When you run it in a terminal it ends with one short line about the paid version
 
 ## Lite vs paid
 
-| | lite (free) | [link-check](https://tidybyte.gumroad.com/l/link-check) |
+| | lite (free) | [link-check](https://tidybyte.gumroad.com/l/link-check?utm_source=github&utm_medium=readme&utm_campaign=link-check-lite) |
 |---|---|---|
 | Status codes and broken links | yes | yes |
 | Redirect chain and final URL | yes | yes |
