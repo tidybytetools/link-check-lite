@@ -9,6 +9,9 @@
 
 # link-check-lite
 
+**Install in Claude Code:** `claude mcp add link-check-lite -- uvx link-check-lite mcp`  
+**Use it when you ask:** "Check this site for broken links."
+
 [![Tests](https://github.com/tidybytetools/link-check-lite/actions/workflows/tests.yml/badge.svg)](https://github.com/tidybytetools/link-check-lite/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/tidybytetools/link-check-lite/blob/main/LICENSE)
 [![Version](https://img.shields.io/github/v/release/tidybytetools/link-check-lite?label=version)](https://github.com/tidybytetools/link-check-lite/releases)
