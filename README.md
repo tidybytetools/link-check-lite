@@ -9,7 +9,7 @@
 
 # link-check-lite
 
-**Install in Claude Code:** `claude mcp add link-check-lite -- uvx link-check-lite mcp`  
+**Install in Claude Code:** `claude mcp add link-check-lite -- uvx --from "link-check-lite[mcp]" link-check-lite-mcp`  
 **Use it when you ask:** "Check this site for broken links."
 
 [![Tests](https://github.com/tidybytetools/link-check-lite/actions/workflows/tests.yml/badge.svg)](https://github.com/tidybytetools/link-check-lite/actions/workflows/tests.yml)
@@ -67,6 +67,12 @@ Also searched as: ES: comprobar enlaces rotos, enlaces 404 / PT: verificar links
 
 ```
 pip install link-check-lite
+```
+
+The basic install is small. The MCP server for your AI app is optional and needs the `mcp` extra, which pulls in a bigger package:
+
+```
+pip install "link-check-lite[mcp]"
 ```
 
 Or use pipx, which keeps it in its own space:
@@ -161,15 +167,13 @@ If you need to crawl a big site or check links inside Markdown files, lychee and
 
 ## Use it with your AI app (MCP)
 
-There is a small free MCP server built in. It gives your AI app two tools, `check_links` and `check_status`. No API key or account is needed. It needs [uv](https://docs.astral.sh/uv/), which gives you the `uvx` command.
+There is a small free MCP server (it needs the `mcp` extra: `pip install "link-check-lite[mcp]"`, or just use the `uvx` command below). It gives your AI app two tools, `check_links` and `check_status`. No API key or account is needed. It needs [uv](https://docs.astral.sh/uv/), which gives you the `uvx` command.
 
 Run it by hand to check it starts (it waits quietly for an app to talk to it):
 
 ```
-uvx --from link-check-lite link-check-lite-mcp
+uvx --from "link-check-lite[mcp]" link-check-lite-mcp
 ```
-
-Shorter way to start the same server: `uvx link-check-lite mcp`.
 
 Pick your app below and copy the block. Restart the app after you save.
 
@@ -182,7 +186,7 @@ Open **Settings > Developer > Edit Config**. That opens `claude_desktop_config.j
   "mcpServers": {
     "link-check-lite": {
       "command": "uvx",
-      "args": ["--from", "link-check-lite", "link-check-lite-mcp"]
+      "args": ["--from", "link-check-lite[mcp]", "link-check-lite-mcp"]
     }
   }
 }
@@ -199,7 +203,7 @@ Put the same block in `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` 
   "mcpServers": {
     "link-check-lite": {
       "command": "uvx",
-      "args": ["--from", "link-check-lite", "link-check-lite-mcp"]
+      "args": ["--from", "link-check-lite[mcp]", "link-check-lite-mcp"]
     }
   }
 }
@@ -215,7 +219,7 @@ VS Code uses `servers`, not `mcpServers`. Put this in `.vscode/mcp.json` in your
     "link-check-lite": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "link-check-lite", "link-check-lite-mcp"]
+      "args": ["--from", "link-check-lite[mcp]", "link-check-lite-mcp"]
     }
   }
 }
@@ -224,7 +228,7 @@ VS Code uses `servers`, not `mcpServers`. Put this in `.vscode/mcp.json` in your
 Or add it with one command:
 
 ```
-code --add-mcp '{"name":"link-check-lite","type":"stdio","command":"uvx","args":["--from","link-check-lite","link-check-lite-mcp"]}'
+code --add-mcp '{"name":"link-check-lite","type":"stdio","command":"uvx","args":["--from","link-check-lite[mcp]","link-check-lite-mcp"]}'
 ```
 
 ### Cline
@@ -236,7 +240,7 @@ In the Cline panel, click the **MCP Servers** icon, open **Configure**, then cli
   "mcpServers": {
     "link-check-lite": {
       "command": "uvx",
-      "args": ["--from", "link-check-lite", "link-check-lite-mcp"],
+      "args": ["--from", "link-check-lite[mcp]", "link-check-lite-mcp"],
       "disabled": false,
       "autoApprove": []
     }
@@ -249,7 +253,7 @@ In the Cline panel, click the **MCP Servers** icon, open **Configure**, then cli
 One command:
 
 ```
-codex mcp add link-check-lite -- uvx --from link-check-lite link-check-lite-mcp
+codex mcp add link-check-lite -- uvx --from "link-check-lite[mcp]" link-check-lite-mcp
 ```
 
 Or add this to `~/.codex/config.toml`:
@@ -257,7 +261,7 @@ Or add this to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.link-check-lite]
 command = "uvx"
-args = ["--from", "link-check-lite", "link-check-lite-mcp"]
+args = ["--from", "link-check-lite[mcp]", "link-check-lite-mcp"]
 ```
 
 ### Gemini CLI

@@ -2,11 +2,11 @@
 
 > Free, MIT-licensed tool that checks web links for their HTTP status code and follows redirects to the final URL. Has a CLI, a Python API and a stdio MCP server.
 
-- Install: `pip install link-check-lite` (or from GitHub: `pip install git+https://github.com/tidybytetools/link-check-lite`)
+- Install: `pip install link-check-lite` (small). For the MCP server: `pip install "link-check-lite[mcp]"` (or from GitHub: `pip install git+https://github.com/tidybytetools/link-check-lite`)
 - CLI: `link-check-lite links.txt` prints one line per link (OK/FAIL, status, final URL). Exit 0 if all ok, 1 if any broken or on error.
 - CLI status mode: `link-check-lite status links.txt` (or pipe URLs to `link-check-lite status`) prints each status code, redirect target and response time in milliseconds. Exit 0 if every URL returned a status, 1 if any could not be reached. At most 10 links are checked at a time, with a timeout.
 - Python: `from link_check_lite import check_link, check_links` returns dicts {url, status, ok, final_url, redirects, error, ms}. `ms` is the time in milliseconds.
-- MCP: `uvx --from link-check-lite link-check-lite-mcp` exposes `check_links(urls: list[str], timeout=10.0) -> list[dict]` and `check_status(urls: list[str], timeout=10.0) -> list[dict]` (max 200 links per call).
+- MCP: `uvx --from "link-check-lite[mcp]" link-check-lite-mcp` exposes `check_links(urls: list[str], timeout=10.0) -> list[dict]` and `check_status(urls: list[str], timeout=10.0) -> list[dict]` (max 200 links per call).
 
 ## Use when
 - You need to know if links work and where redirects end up.

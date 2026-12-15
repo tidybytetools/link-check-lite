@@ -2,6 +2,11 @@
 
 What changed in link-check-lite, newest first.
 
+## 1.3.0 - 2026-12-15
+
+- **Much smaller install.** The `mcp` package is now an optional extra: `pip install "link-check-lite[mcp]"`. The basic install no longer pulls in about 30 MB of MCP code. The MCP server works the same when the extra is installed. Without it, `link-check-lite-mcp` prints what to install and stops.
+- MCP app setups now start the server with `uvx --from "link-check-lite[mcp]" link-check-lite-mcp`. The old short command `uvx link-check-lite mcp` prints the install hint instead of starting.
+
 ## 1.2.4 - 2026-12-02
 
 - Every argument of the MCP tools now has a plain description, so AI helpers know what to send. No other changes.

@@ -12,10 +12,10 @@ https://apify.com/store?search=tidybytetools%20http%20status
 import argparse, email.utils, random, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-__version__ = "1.2.4"
+__version__ = "1.3.0"
 PAID_URL = "https://tidybyte.gumroad.com/l/link-check"
 APIFY_STATUS_URL = "https://apify.com/store?search=tidybytetools%20http%20status"
-UA = "link-check-lite/1.2.4 (+https://github.com/tidybytetools/link-check-lite)"
+UA = "link-check-lite/1.3.0 (+https://github.com/tidybytetools/link-check-lite)"
 MAX_HOPS = 10
 MAX_WORKERS = 10
 
@@ -171,15 +171,23 @@ def format_status_line(r):
     return line
 
 
+MCP_HELP = 'The MCP server needs the optional "mcp" package. Install it with:  pip install "link-check-lite[mcp]"'
+
+
 def run_mcp():
-    """Start the stdio MCP server (needs the mcp package, which pip installs for you)."""
+    """Start the stdio MCP server (needs the optional mcp extra)."""
     try:
         import link_check_lite_mcp
     except ImportError as e:
-        print(f"error: the MCP server needs the mcp package ({e}). Run: pip install link-check-lite", file=sys.stderr)
+        print(f"error: {MCP_HELP}\n({e})", file=sys.stderr)
         return 1
     link_check_lite_mcp.main()
     return 0
+
+
+def mcp_main():
+    """Entry point for the link-check-lite-mcp command: a friendly message if the mcp extra is missing."""
+    return run_mcp()
 
 
 def _load_urls(path):

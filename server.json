@@ -8,7 +8,7 @@
     "source": "github"
   },
   "websiteUrl": "https://tidybytetools.com/tools/link-check/",
-  "version": "1.2.4",
+  "version": "1.3.0",
   "icons": [
     {
       "src": "https://tidybytetools.com/assets/img/mark-512.png",
@@ -23,7 +23,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "link-check-lite",
-      "version": "1.2.4",
+      "version": "1.3.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -33,6 +33,13 @@
           "type": "positional",
           "value": "mcp",
           "description": "Starts the MCP server instead of the command-line tool."
+        }
+      ],
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--with",
+          "value": "mcp>=1.10,<2"
         }
       ]
     }
@@ -63,7 +70,7 @@
         "url-checker",
         "website-audit"
       ],
-      "install": "claude mcp add link-check-lite -- uvx link-check-lite mcp",
+      "install": "claude mcp add link-check-lite -- uvx --from \"link-check-lite[mcp]\" link-check-lite-mcp",
       "use_when": "Check this site for broken links."
     }
   }
