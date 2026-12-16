@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.tidybytetools/link-check-lite",
+  "name": "com.tidybytetools/link-check-lite",
   "title": "link-check-lite",
   "description": "Free broken link checker. Use it when you ask: Check this site for broken links.",
   "repository": {
