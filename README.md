@@ -7,7 +7,7 @@
   </a>
 </p>
 
-# link-check-lite
+# link-check-lite: broken link checker for Python, CLI and GitHub Actions
 
 **Install in Claude Code:** `claude mcp add link-check-lite -- uvx --from "link-check-lite[mcp]" link-check-lite-mcp`  
 **Use it when you ask:** "Check this site for broken links."
@@ -24,6 +24,8 @@
 **Free. No API key. Runs on your own computer. It only visits the links you give it.**
 
 A tool that checks a list of links. It tells you which ones work, which are broken, and where redirects end up.
+
+This is a free broken link checker written in Python. Download it with `pip install link-check-lite`, run it from the command line, call it from your own Python code, or use it as a GitHub Action. It is not an npm package. If you want a broken link checker API with no install, the hosted version on [Apify](https://apify.com/tidybytetools/broken-link-checker?ref=readme) takes a list of links and returns the results.
 
 Need it in the cloud with no install? The pay-per-use version is on [Apify](https://apify.com/tidybytetools/broken-link-checker?ref=readme).
 
@@ -335,6 +337,16 @@ python3 -m unittest discover tests
 
 The tests use a tiny local web server, so they don't need the internet.
 
+## Broken link checker API (no install)
+
+The hosted [Broken Link Checker on Apify](https://apify.com/tidybytetools/broken-link-checker?ref=readme) works as an API. Send it a list of links, a sitemap, or pages to scan, and it returns the status code, redirect chain and final URL for each link. You need an Apify token.
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/tidybytetools~broken-link-checker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{"urls": [{"url": "https://example.com/"}]}'
+```
+
 ## FAQ
 
 **What does it check?**
@@ -348,6 +360,16 @@ Only to the sites those links point to. Nothing is sent to us.
 
 **Does it work with AI apps?**
 Yes. It includes a free MCP server. No API key.
+
+**Is there a broken link checker on GitHub?**
+Yes. This repo is it. It is also a [GitHub Action](https://github.com/marketplace/actions/link-check-lite), so you can check a list of links every time you push.
+
+**Is there a Python broken link checker?**
+Yes. link-check-lite is written in Python and needs Python 3.10 or newer. Install it with `pip install link-check-lite`, then run `link-check-lite links.txt`.
+
+**Is this the npm broken-link-checker?**
+No. We do not publish an npm package. The npm broken-link-checker is a Node.js crawler that finds links in web pages. link-check-lite is a Python tool that checks a list of links you give it.
+
 ## License
 
 MIT. See `LICENSE`.
