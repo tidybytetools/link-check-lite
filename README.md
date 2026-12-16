@@ -27,8 +27,6 @@ A tool that checks a list of links. It tells you which ones work, which are brok
 
 This is a free broken link checker written in Python. Download it with `pip install link-check-lite`, run it from the command line, call it from your own Python code, or use it as a GitHub Action. It is not an npm package. If you want a broken link checker API with no install, the hosted version on [Apify](https://apify.com/tidybytetools/broken-link-checker?ref=readme) takes a list of links and returns the results.
 
-Need it in the cloud with no install? The pay-per-use version is on [Apify](https://apify.com/tidybytetools/broken-link-checker?ref=readme).
-
 ## Example
 
 Input (a text file with one URL per line):
