@@ -9,6 +9,8 @@
 
 # link-check-lite: broken link checker for Python, CLI and GitHub Actions
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tidybytetools-link-check-lite-d6bfac1f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tidybytetools-link-check-lite-d6bfac1f)
+
 **Install in Claude Code:** `claude mcp add link-check-lite -- uvx --from "link-check-lite[mcp]" link-check-lite-mcp`  
 **Use it when you ask:** "Check this site for broken links."
 
