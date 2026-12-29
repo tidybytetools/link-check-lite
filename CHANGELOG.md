@@ -2,6 +2,11 @@
 
 What changed in link-check-lite, newest first.
 
+## 1.3.1 - 2026-12-29
+
+- README: search-phrase title, PyPI downloads badge, a 10-second quickstart and a "Use it hosted / no install" section linking the free web tool and the hosted Apify version. Links to images and translations are absolute, so the PyPI page shows them.
+- PyPI metadata: added project URLs for the free web tool and the Apify version, more keywords, and a Python 3.14 classifier. No code changes.
+
 ## 1.3.0 - 2026-12-15
 
 - **Much smaller install.** The `mcp` package is now an optional extra: `pip install "link-check-lite[mcp]"`. The basic install no longer pulls in about 30 MB of MCP code. The MCP server works the same when the extra is installed. Without it, `link-check-lite-mcp` prints what to install and stops.

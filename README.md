@@ -18,6 +18,7 @@
 [![Apify](https://apify.com/actor-badge?actor=tidybytetools/broken-link-checker)](https://apify.com/tidybytetools/broken-link-checker?ref=readme)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tidybytetools/link-check-lite)
 [![PyPI](https://img.shields.io/pypi/v/link-check-lite)](https://pypi.org/project/link-check-lite/)
+[![Downloads](https://img.shields.io/pypi/dm/link-check-lite)](https://pypi.org/project/link-check-lite/)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tidybytetools/link-check-lite/badge)](https://scorecard.dev/viewer/?uri=github.com/tidybytetools/link-check-lite)
 [![Glama](https://glama.ai/mcp/servers/tidybytetools/link-check-lite/badges/score.svg)](https://glama.ai/mcp/servers/tidybytetools/link-check-lite)
 
@@ -26,6 +27,16 @@
 A tool that checks a list of links. It tells you which ones work, which are broken, and where redirects end up.
 
 This is a free broken link checker written in Python. Download it with `pip install link-check-lite`, run it from the command line, call it from your own Python code, or use it as a GitHub Action. It is not an npm package. If you want a broken link checker API with no install, the hosted version on [Apify](https://apify.com/tidybytetools/broken-link-checker?ref=readme) takes a list of links and returns the results.
+
+## Quickstart (about 10 seconds)
+
+```bash
+pip install link-check-lite
+printf "https://example.com/\nhttps://example.com/this-page-does-not-exist\n" > links.txt
+link-check-lite links.txt
+```
+
+The output of a real run is in the example below.
 
 ## Example
 
@@ -344,6 +355,12 @@ curl -X POST "https://api.apify.com/v2/acts/tidybytetools~broken-link-checker/ru
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
   -d '{"urls": [{"url": "https://example.com/"}]}'
 ```
+
+## Use it hosted / no install
+
+- **Free web tool, no install:** [Free broken link checker in your browser](https://tidybytetools.com/tools/link-check/). It runs in your browser.
+- **Hosted API on Apify, no install:** [Broken Link Checker on Apify](https://apify.com/tidybytetools/broken-link-checker?ref=readme). Send it a list of links, a sitemap, or pages to scan. It returns the status code, redirect chain and final URL for each link.
+- **Local and free:** this package, on your own computer.
 
 ## FAQ
 
