@@ -63,6 +63,33 @@ class T(unittest.TestCase):
         with open(p, "a") as f: f.write(f"{self.b}/gone\n")
         with redirect_stdout(io.StringIO()): self.assertEqual(lite.main([p]), 1)
 
+    def test_duplicate_spellings_checked_once(self):
+        # https://example.com and example.com are the same link once the
+        # prefix is added, whichever spelling comes first.
+        self.assertEqual(
+            lite.read_links_from_lines(["https://example.com", "example.com"]),
+            ["https://example.com"],
+        )
+        self.assertEqual(
+            lite.read_links_from_lines(["example.com", "https://example.com", "other.com"]),
+            ["https://example.com", "https://other.com"],
+        )
+        # Comments and blank lines are still skipped, order is kept.
+        self.assertEqual(
+            lite.read_links_from_lines(["# list", "", "b.com", "a.com", "https://b.com"]),
+            ["https://b.com", "https://a.com"],
+        )
+        # Same pair through status mode: one row, not two. The local test
+        # server speaks plain HTTP, so the https:// spelling cannot connect;
+        # the count is what matters here.
+        host = self.b.split("://", 1)[1]
+        d = tempfile.mkdtemp(); p = os.path.join(d, "l.txt")
+        with open(p, "w") as f: f.write(f"https://{host}/ok\n{host}/ok\n")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            lite.main(["status", p, "--timeout", "2"])
+        self.assertIn("1 checked", buf.getvalue())
+
     def test_ms_present(self):
         r = lite.check_link(self.b + "/ok")
         self.assertIsInstance(r["ms"], int)
