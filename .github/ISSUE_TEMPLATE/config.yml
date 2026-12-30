@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and show what you built
+    url: https://github.com/tidybytetools/link-check-lite/discussions
+    about: Ask a question, share how you use link-check-lite, or talk about an idea.
+  - name: Good first issues
+    url: https://github.com/tidybytetools/link-check-lite/labels/good%20first%20issue
+    about: Small, well-scoped tasks if you want to help with code.
