@@ -50,6 +50,14 @@ class T(unittest.TestCase):
     def test_cannot_connect(self):
         r = lite.check_link("http://127.0.0.1:1/x", timeout=2)
         self.assertIsNone(r["status"]); self.assertTrue(r["error"])
+    def test_file_schemes_and_host_ports(self):
+        links = ["mailto:a@example.org", "tel:+1555", "tel:1234", "ftp://example.org",
+                 "custom+app:item", "example.org", "example.org:8080/path", "localhost:9000"]
+        self.assertEqual(lite.read_links_from_lines(links), links[:5] + [
+            "https://example.org", "https://example.org:8080/path", "https://localhost:9000"])
+        for link in links[:3]:
+            self.assertEqual(lite.check_link(link)["error"], "not an http(s) link")
+
     def test_not_http(self):
         self.assertEqual(lite.check_link("mailto:a@b.c")["error"], "not an http(s) link")
     def test_cli(self):

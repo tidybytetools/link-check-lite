@@ -9,7 +9,7 @@ Need thousands of URLs on a schedule, or no install? Use our hosted HTTP
 Status Checker on Apify:
 https://apify.com/store?search=tidybytetools%20http%20status
 """
-import argparse, email.utils, random, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, email.utils, random, re, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 __version__ = "1.3.1"
@@ -121,7 +121,11 @@ def read_links_from_lines(lines):
     for line in lines:
         line = line.strip()
         if line and not line.startswith("#") and line not in out:
-            out.append(line if "://" in line else "https://" + line)
+            scheme = re.match(r"^([a-zA-Z][a-zA-Z0-9+.-]*):", line)
+            # A bare domain or localhost can be followed by a numeric port.
+            host_port = (scheme and ("." in scheme[1] or scheme[1].lower() == "localhost")
+                         and re.match(r"\d+(?:[/?#]|$)", line[scheme.end():]))
+            out.append(line if scheme and not host_port else "https://" + line)
     return out
 
 
