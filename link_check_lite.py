@@ -120,8 +120,11 @@ def read_links_from_lines(lines):
     out = []
     for line in lines:
         line = line.strip()
-        if line and not line.startswith("#") and line not in out:
-            out.append(line if "://" in line else "https://" + line)
+        if not line or line.startswith("#"):
+            continue
+        url = line if "://" in line else "https://" + line
+        if url not in out:
+            out.append(url)
     return out
 
 
